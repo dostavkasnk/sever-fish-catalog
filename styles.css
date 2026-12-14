@@ -22,9 +22,39 @@ nav{color:#f3f4f2}nav a:hover{color:#d9b77f}
 @media(max-width:700px){header{height:auto;min-height:72px;padding:12px 5%;gap:12px;flex-wrap:wrap}nav{gap:12px;font-size:10px}.hero{min-height:500px;padding:54px 7%}.hero-image{object-position:58% center}.hero-shade{background:linear-gradient(90deg,rgba(5,20,33,.93) 0%,rgba(5,20,33,.78) 58%,rgba(5,20,33,.34) 100%)}.hero-copy{width:100%;max-width:520px}.hero h1{font-size:clamp(34px,9vw,48px);letter-spacing:-1px}.hero .btn{margin-top:24px;padding:15px 19px}.benefits{grid-template-columns:1fr;padding:6px 7%}.benefit{min-height:82px;justify-content:flex-start;padding:15px 8px;gap:17px}.benefit+.benefit{border-left:0;border-top:1px solid rgba(201,156,92,.5)}.benefit-icon{width:44px;height:44px;flex-basis:44px}.benefit-text{font-size:10px;max-width:none}}
 
 
-/* Заголовок: строго три заданные строки */
-.hero-copy{width:min(850px,100%);max-width:850px}
-.hero h1.hero-title{display:flex;flex-direction:column;align-items:flex-start;gap:0;width:100%;max-width:none;margin:0 0 22px;font-size:clamp(30px,4.2vw,58px);line-height:1.08;letter-spacing:-1.6px;font-weight:800}
+/* Зафиксированный заголовок первого экрана: три отдельные строки */
+.hero-copy{width:min(720px,72%)}
+.hero h1.hero-title{display:flex;flex-direction:column;align-items:flex-start;gap:0;max-width:none;margin:0 0 22px;font-size:clamp(34px,4.5vw,62px);line-height:1.08;letter-spacing:-1.6px}
 .hero h1.hero-title span{display:block;white-space:nowrap}
-@media(max-width:700px){.hero-copy{width:100%;max-width:100%}.hero h1.hero-title{font-size:clamp(19px,6.6vw,42px);line-height:1.12;letter-spacing:-.7px}.hero h1.hero-title span{white-space:nowrap}}
-@media(max-width:360px){.hero h1.hero-title{font-size:clamp(17px,5.9vw,21px);letter-spacing:-.45px}}
+
+/* Премиальный блок условий доставки */
+.delivery-premium{display:block;background:#102638;color:#fff;padding:76px 9%}
+.delivery-heading{max-width:620px;margin-bottom:32px}
+.delivery-premium .delivery-heading small,.contacts-premium>div>small{color:#d8b77f;letter-spacing:2px;font-weight:700;font-size:10px}
+.delivery-premium .delivery-heading h2{color:#fff;margin:12px 0;font-size:clamp(34px,4vw,48px);letter-spacing:-1.5px}
+.delivery-premium .delivery-heading h2 i,.contacts-premium h2 i{color:#d8b77f}
+.delivery-premium .delivery-heading>p{color:#c3cdd0}
+.delivery-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.delivery-card{position:relative;background:#f5eee3;color:#172b35;border:1px solid rgba(216,183,127,.55);border-radius:16px;padding:25px 26px;min-height:210px;box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.delivery-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#ead6b4;color:#8f672f;margin-bottom:13px}
+.delivery-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.delivery-card h3{font-size:17px;line-height:1.35;margin:0 0 12px;color:#172b35}
+.delivery-card p{color:#4d5657;font-size:13px;line-height:1.65;margin:7px 0;max-width:none}
+.delivery-card p b{color:#172b35}
+.delivery-price{display:inline-block;background:#d8b16e;color:#172b35;padding:9px 15px;border-radius:30px;font-size:17px;margin:2px 0 5px}
+.delivery-card-wide{grid-column:1/-1;min-height:0}
+.delivery-schedule{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid #dfd1bb;margin-top:12px;padding-top:12px}
+.delivery-schedule p+p{border-left:1px solid #dfd1bb;padding-left:20px}
+.delivery-schedule small{color:#7d7569;font-size:11px}
+.contacts-premium{background:#0b1f2b;padding:76px 9%;align-items:center}
+.contacts-premium h2{color:#fff}
+.contacts-premium .contact-links{gap:14px}
+.contacts-premium .contact-card{display:flex;flex-direction:column;gap:7px;background:#f5eee3;color:#172b35;border:1px solid rgba(216,183,127,.6);border-radius:14px;padding:22px 24px}
+.contacts-premium .contact-card .contact-label{font-size:9px;letter-spacing:1.7px;font-weight:800;color:#8b6a3b}
+.contacts-premium .contact-card b{font-size:clamp(20px,2.4vw,27px);letter-spacing:.2px;color:#172b35}
+.contacts-premium .contact-card .contact-person{font-size:12px;line-height:1.5;color:#606765}
+@media(max-width:700px){
+ .hero-copy{width:100%;max-width:100%}.hero h1.hero-title{font-size:clamp(20px,6.6vw,42px);line-height:1.12;letter-spacing:-.7px}.hero h1.hero-title span{white-space:nowrap}
+ .delivery-premium,.contacts-premium{padding:55px 7%}.delivery-cards{grid-template-columns:1fr;gap:12px}.delivery-card{padding:21px;min-height:0}.delivery-card-wide{grid-column:auto}.delivery-schedule{grid-template-columns:1fr;gap:8px}.delivery-schedule p+p{border-left:0;border-top:1px solid #dfd1bb;padding:12px 0 0}.contacts-premium .contact-card{padding:19px}
+}
+@media(max-width:360px){.hero h1.hero-title{font-size:clamp(18px,6vw,21px);letter-spacing:-.5px}}
