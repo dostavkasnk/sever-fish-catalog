@@ -1,10 +1,47 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172b35"><title>Доставка северной рыбы и морепродуктов | Сосновоборск</title><link rel="stylesheet" href="styles.css"></head>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b36"><meta name="description" content="Каталог северной рыбы, морепродуктов и продуктов с доставкой в Сосновоборске.">
+  <title>Доставка северной рыбы и морепродуктов | Сосновоборск</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
 <body>
-<header><a class="brand" href="#"><span class="mark">С</span><span><b>СЕВЕРНАЯ РЫБА</b><small>ДОСТАВКА · СОСНОВОБОРСК</small></span></a><nav><a href="#catalog">Каталог</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></nav></header>
-<section class="hero"><div><small>ВКУС СЕВЕРА — БЛИЖЕ, ЧЕМ КАЖЕТСЯ</small><h1>Море вкуса.<br><i>Прямо к вашему столу</i></h1><p>Рыба, морепродукты и продукты на каждый день. Выбирайте в каталоге и связывайтесь с нами для заказа.</p><a class="btn" href="#catalog">Смотреть каталог ↓</a></div><div class="hero-art"><span>🐟</span><b>СВЕЖИЙ<br>ВЫБОР</b><em>🦐</em></div></section>
-<section class="intro"><span>01　Рыба</span><span>02　Морепродукты</span><span>03　Полуфабрикаты</span><span>04　Фрукты и овощи</span></section>
-<main id="catalog"><div class="heading"><div><small>ВЫБИРАЙТЕ СВОЁ</small><h2>Каталог <i>продукции</i></h2></div><p>Актуальный ассортимент и цены.<br>Наличие уточняйте при заказе.</p></div><div class="tools"><div id="tabs"></div><input id="search" placeholder="Найти товар..." aria-label="Найти товар"></div><p id="status">Загружаем каталог…</p><div id="products" class="products"></div><p class="note">Цены и наличие могут меняться. Уточняйте актуальную информацию при заказе.</p></main>
-<section id="delivery" class="delivery"><div><small>КАК МЫ РАБОТАЕМ</small><h2>Доставка без<br><i>лишних хлопот</i></h2><p>Принимаем заказы в будние дни. Дату и стоимость доставки согласуем при подтверждении заказа.</p></div><div class="details"><p><b>⌂　Сосновоборск</b><br>Условия и стоимость доставки уточняйте у нас</p><p><b>↗　Ближайшие населённые пункты</b><br>Возможность и стоимость зависят от адреса</p><p><b>◷　Приём заказов</b><br>Свяжитесь с нами, чтобы согласовать время</p></div></section>
-<section id="contacts" class="contacts"><div><small>МЫ НА СВЯЗИ</small><h2>Понравилось?<br><i>Давайте закажем</i></h2><p>Напишите или позвоните нам. Поможем с выбором, подскажем наличие и согласуем доставку.</p></div><div class="contact-links"><a id="phone" href="#"><small>ПОЗВОНИТЬ</small><b id="phoneText">Добавьте номер телефона　↗</b></a><a id="tg" href="#"><small>НАПИСАТЬ</small><b>Telegram　↗</b></a><a id="wa" href="#"><small>НАПИСАТЬ</small><b>WhatsApp　↗</b></a></div></section>
-<footer><b>СЕВЕРНАЯ РЫБА</b><span>Доставка · Сосновоборск</span></footer><script src="config.js"></script><script src="app.js"></script></body></html>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Северная рыба — на главную"><span class="brand-mark">С</span><span class="brand-copy"><b>СЕВЕРНАЯ РЫБА</b><small>ДОСТАВКА · СОСНОВОБОРСК</small></span></a>
+  <nav aria-label="Главная навигация"><a href="#catalog">Каталог</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></nav>
+  <a class="header-cta" href="#contacts">Связаться <span>↗</span></a>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy"><span class="eyebrow"><i></i> ВКУС СЕВЕРА — БЛИЖЕ, ЧЕМ КАЖЕТСЯ</span>
+      <h1>Хорошие продукты.<br><em>Прямо к вашему столу</em></h1>
+      <p>Северная рыба, морепродукты и продукты на каждый день. Изучайте ассортимент и уточняйте наличие перед заказом.</p>
+      <a class="primary-btn" href="#catalog">Перейти в каталог <span>↓</span></a>
+      <div class="hero-foot"><span>СОСНОВОБОРСК</span><span>·</span><span>КАТАЛОГ И ЦЕНЫ ОНЛАЙН</span></div>
+    </div>
+    <div class="hero-visual" aria-label="Иллюстрация рыбы и морепродуктов"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="fish-emoji">🐟</div><div class="shell-emoji">🦐</div><div class="visual-stamp">ВЫБОР<br>СЕВЕРА</div><span class="visual-caption">РЫБА · МОРЕПРОДУКТЫ · ДРУГОЕ</span></div>
+  </section>
+  <section class="benefit-strip"><div><b>01</b><span>Большой ассортимент</span></div><div><b>02</b><span>Актуальные цены в каталоге</span></div><div><b>03</b><span>Заказ напрямую у нас</span></div></section>
+  <section id="catalog" class="catalog-section">
+    <div class="section-heading"><div><span class="eyebrow dark">ВЫБИРАЙТЕ СВОЁ</span><h2>Каталог <em>продукции</em></h2></div><p>Выберите категорию или найдите<br>нужный товар через поиск</p></div>
+    <div class="catalog-toolbar"><div id="tabs" class="category-tabs" aria-label="Категории товаров"><span class="loading-label">Загружаем категории…</span></div><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Найти товар..." aria-label="Найти товар"></label></div>
+    <div class="catalog-meta"><span id="status" aria-live="polite">Загружаем каталог…</span><span>Наличие уточняйте при заказе</span></div>
+    <div id="products" class="products-grid"><div class="catalog-loading">Подготавливаем каталог…</div></div>
+    <p class="catalog-note">Цены и наличие могут меняться. Перед поездкой или оформлением заказа уточняйте актуальную информацию у нас.</p>
+  </section>
+  <section id="delivery" class="delivery-section">
+    <div class="delivery-intro"><span class="eyebrow dark">ПОНЯТНО И УДОБНО</span><h2>Доставка без<br><em>лишних хлопот</em></h2><p>Свяжитесь с нами, чтобы подтвердить наличие товаров, согласовать заказ и удобный день доставки.</p></div>
+    <div class="delivery-details">
+      <article><span class="detail-icon">⌂</span><div><b>Сосновоборск</b><p>Бесплатная доставка от 2 000 ₽. При заказе на меньшую сумму — 100 ₽.</p></div></article>
+      <article><span class="detail-icon">↗</span><div><b>Ближайшие населённые пункты</b><p>Доставка от 150 ₽ в зависимости от расстояния.</p></div></article>
+      <article><span class="detail-icon">◷</span><div><b>График</b><p>Заказы принимаем с понедельника по пятницу. Доставка — в пятницу, субботу или воскресенье.</p></div></article>
+    </div>
+  </section>
+  <section id="contacts" class="contacts-section"><div><span class="eyebrow">МЫ НА СВЯЗИ</span><h2>Поможем с выбором.<br><em>Ответим на вопросы</em></h2><p>Напишите или позвоните нам, чтобы уточнить наличие, цены и условия доставки.</p></div><div class="contact-actions"><a id="phone" class="contact-link" href="#"><span>ПОЗВОНИТЬ</span><b id="phoneText">Телефон скоро добавим ↗</b></a><a id="tg" class="contact-link is-hidden" href="#"><span>НАПИСАТЬ</span><b>Telegram ↗</b></a><a id="wa" class="contact-link is-hidden" href="#"><span>НАПИСАТЬ</span><b>WhatsApp ↗</b></a></div></section>
+</main>
+<footer><a class="footer-brand" href="#top">СЕВЕРНАЯ РЫБА</a><span>Доставка · Сосновоборск</span><a href="#top">Наверх ↑</a></footer>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
