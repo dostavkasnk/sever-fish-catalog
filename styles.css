@@ -58,3 +58,34 @@ nav{color:#f3f4f2}nav a:hover{color:#d9b77f}
  .delivery-premium,.contacts-premium{padding:55px 7%}.delivery-cards{grid-template-columns:1fr;gap:12px}.delivery-card{padding:21px;min-height:0}.delivery-card-wide{grid-column:auto}.delivery-schedule{grid-template-columns:1fr;gap:8px}.delivery-schedule p+p{border-left:0;border-top:1px solid #dfd1bb;padding:12px 0 0}.contacts-premium .contact-card{padding:19px}
 }
 @media(max-width:360px){.hero h1.hero-title{font-size:clamp(18px,6vw,21px);letter-spacing:-.5px}}
+
+
+/* Финальная полировка блоков доставки и контактов */
+@media(min-width:701px){
+  .delivery-card p{font-size:15px;line-height:1.7}
+  .delivery-card h3{font-size:18px}
+  .delivery-schedule small{font-size:12px}
+}
+
+/* На мобильных увеличиваем заголовок первого экрана и центрируем преимущества */
+@media(max-width:700px){
+  .hero h1.hero-title{
+    font-size:clamp(21px,7.1vw,46px);
+    line-height:1.12;
+    letter-spacing:-.7px;
+  }
+  .benefit{
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    gap:9px;
+    padding:18px 8px;
+  }
+  .benefit-text{
+    max-width:100%;
+    text-align:center;
+    font-size:10px;
+    line-height:1.55;
+  }
+}
