@@ -89,3 +89,63 @@ nav{color:#f3f4f2}nav a:hover{color:#d9b77f}
     line-height:1.55;
   }
 }
+
+
+/* === Зимнее оформление и финальная полировка каталога === */
+header{position:sticky;isolation:isolate;overflow:visible}
+header::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:15px;pointer-events:none;background:
+  radial-gradient(circle at 5% 10px,#f6d995 0 3px,transparent 4px),
+  radial-gradient(circle at 15% 11px,#f3eee0 0 2.5px,transparent 3.5px),
+  radial-gradient(circle at 25% 10px,#d8a85f 0 3px,transparent 4px),
+  radial-gradient(circle at 35% 11px,#f3eee0 0 2.5px,transparent 3.5px),
+  radial-gradient(circle at 45% 10px,#f6d995 0 3px,transparent 4px),
+  radial-gradient(circle at 55% 11px,#f3eee0 0 2.5px,transparent 3.5px),
+  radial-gradient(circle at 65% 10px,#d8a85f 0 3px,transparent 4px),
+  radial-gradient(circle at 75% 11px,#f3eee0 0 2.5px,transparent 3.5px),
+  radial-gradient(circle at 85% 10px,#f6d995 0 3px,transparent 4px),
+  radial-gradient(circle at 95% 11px,#f3eee0 0 2.5px,transparent 3.5px),
+  linear-gradient( to bottom, transparent 0 5px, rgba(216,183,127,.72) 5px 6px, transparent 7px);}
+header .brand,header nav{position:relative;z-index:2}
+.brand-logo{width:48px;height:48px;display:block;flex:0 0 48px;object-fit:cover;object-position:center;border-radius:50%;border:2px solid #d8b77f;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+
+/* Квадратная область для фото: весь товар виден, ничего не обрезается */
+.photo{height:auto;aspect-ratio:1/1;min-height:0;background:#f2eee6;padding:8px}
+.photo img{width:100%;height:100%;aspect-ratio:1/1;object-fit:contain;object-position:center;display:block}
+
+/* Более собранные карточки условий доставки на широком экране */
+@media(min-width:701px){
+  .delivery-premium{padding-top:82px;padding-bottom:84px}
+  .delivery-heading{margin-bottom:38px}
+  .delivery-cards{gap:20px;align-items:stretch}
+  .delivery-card:not(.delivery-card-wide){display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:17px;align-content:center;min-height:205px;padding:27px 30px;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.16);transition:transform .22s ease,box-shadow .22s ease}
+  .delivery-card:not(.delivery-card-wide):hover{transform:translateY(-3px);box-shadow:0 17px 36px rgba(0,0,0,.2)}
+  .delivery-card:not(.delivery-card-wide) .delivery-icon{grid-column:1;grid-row:1/5;width:50px;height:50px;margin:0;align-self:start}
+  .delivery-card:not(.delivery-card-wide) h3,.delivery-card:not(.delivery-card-wide)>p,.delivery-card:not(.delivery-card-wide)>.delivery-price{grid-column:2}
+  .delivery-card:not(.delivery-card-wide) h3{font-size:19px;margin:1px 0 9px}
+  .delivery-card:not(.delivery-card-wide)>p{font-size:15px;line-height:1.6;margin:5px 0}
+  .delivery-card:not(.delivery-card-wide)>.delivery-price{justify-self:start;font-size:18px;padding:10px 18px;margin:4px 0}
+  .delivery-card-wide{display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:17px;align-items:center;padding:27px 30px;border-radius:18px;min-height:0}
+  .delivery-card-wide .delivery-icon{grid-column:1;grid-row:1;width:50px;height:50px;margin:0}
+  .delivery-card-wide h3{grid-column:2;font-size:20px;margin:0}
+  .delivery-schedule{grid-column:1/-1;gap:28px;margin-top:22px;padding-top:20px}
+  .delivery-schedule p{font-size:15px;line-height:1.75;margin:0}
+  .delivery-schedule p+p{padding-left:28px}
+  .delivery-schedule p b{display:inline-block;margin-bottom:5px;font-size:15px}
+  .delivery-schedule small{font-size:12px;letter-spacing:.5px}
+}
+
+/* Ненавязчивый снег только в области каталога */
+#catalog{position:relative;isolation:isolate;overflow:hidden}
+#catalog::after{content:"❄       ❅             ❄       ❆          ❅       ❄";position:absolute;z-index:0;top:-35px;left:0;width:100%;height:calc(100% + 50px);overflow:hidden;pointer-events:none;color:rgba(180,198,205,.36);font-size:17px;letter-spacing:clamp(18px,4vw,58px);line-height:115px;white-space:normal;word-spacing:12px;animation:catalogSnow 19s linear infinite}
+#catalog>*{position:relative;z-index:1}
+@keyframes catalogSnow{0%{transform:translateY(-35px)}100%{transform:translateY(45px)}}
+@media(prefers-reduced-motion:reduce){#catalog::after{animation:none} .delivery-card:not(.delivery-card-wide){transition:none}}
+@media(max-width:700px){
+  header::before{height:13px;background-size:auto}
+  .brand-logo{width:42px;height:42px;flex-basis:42px}
+  .photo{height:auto;aspect-ratio:1/1;padding:5px}
+  .photo img{object-fit:contain}
+  .delivery-card:not(.delivery-card-wide),.delivery-card-wide{display:block}
+  .delivery-card:not(.delivery-card-wide) .delivery-icon,.delivery-card-wide .delivery-icon{margin-bottom:13px}
+  #catalog::after{font-size:13px;line-height:100px;letter-spacing:18px;opacity:.7}
+}
