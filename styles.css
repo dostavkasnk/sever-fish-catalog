@@ -243,3 +243,117 @@ header .brand,header nav{position:relative;z-index:2}
 @media(prefers-reduced-motion:reduce){
   header::after,#catalog::before,#catalog::after{animation:none}
 }
+
+
+/* === WINTER REFRESH V3: static snow + garland kept clear of the logo === */
+
+/* Reserve a dedicated strip above the header content for the garland.
+   The brand/avatar and navigation sit below it and are never covered. */
+header{
+  position:sticky;
+  top:0;
+  height:auto;
+  min-height:98px;
+  padding:25px 5% 12px;
+  overflow:visible;
+  isolation:isolate;
+}
+header::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:0;
+  left:clamp(150px, 19vw, 290px);
+  right:5%;
+  height:25px;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 0%, transparent 0 57%, #b18b54 59% 61%, transparent 63%) center top/100% 18px no-repeat,
+    radial-gradient(circle, #fff4d2 0 3px, #d9b36f 3.5px 4.5px, transparent 5px) 4% 12px/9% 12px repeat-x,
+    radial-gradient(circle, #f8e5b4 0 3px, #bd8d4e 3.5px 4.5px, transparent 5px) 9% 15px/13% 12px repeat-x;
+  filter:drop-shadow(0 1px 3px rgba(238,197,122,.35));
+}
+header::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:5px;
+  left:clamp(150px, 19vw, 290px);
+  right:5%;
+  height:16px;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 8% 50%, #fff8df 0 2px, #e6c27f 3px, transparent 6px),
+    radial-gradient(circle at 24% 50%, #f8e6bd 0 2px, #c99a59 3px, transparent 6px),
+    radial-gradient(circle at 40% 50%, #fff8df 0 2px, #e6c27f 3px, transparent 6px),
+    radial-gradient(circle at 56% 50%, #f8e6bd 0 2px, #c99a59 3px, transparent 6px),
+    radial-gradient(circle at 72% 50%, #fff8df 0 2px, #e6c27f 3px, transparent 6px),
+    radial-gradient(circle at 88% 50%, #f8e6bd 0 2px, #c99a59 3px, transparent 6px);
+  animation:garlandTwinkle 4.5s ease-in-out infinite alternate;
+}
+header .brand, header nav{
+  position:relative;
+  z-index:2;
+}
+@keyframes garlandTwinkle{
+  from{opacity:.78;filter:brightness(.92)}
+  to{opacity:1;filter:brightness(1.2)}
+}
+
+/* Static, low-contrast snowflake pattern behind all catalog content.
+   No movement, no pointer interception, and it covers the complete catalog section. */
+#catalog{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+#catalog::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.22;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='150' viewBox='0 0 180 150'%3E%3Cg fill='none' stroke='%23b9cbd0' stroke-width='1.8' stroke-linecap='round' opacity='.9'%3E%3Cpath d='M28 18v28M16 25l24 14M16 39l24-14M24 22l4 4 4-4M24 42l4-4 4 4M16 25l5 1-2-5M40 39l-5-1 2 5M16 39l5-1-2 5M40 25l-5 1 2-5'/%3E%3Cpath d='M130 72v34m-15-26 30 18m-30 0 30-18m-22-9 7 7 7-7m-14 32 7-7 7 7'/%3E%3Cpath d='M67 119v18m-8-14 16 10m-16 0 16-10m-12-5 4 4 4-4m-8 22 4-4 4 4'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-size:180px 150px;
+}
+#catalog>*{
+  position:relative;
+  z-index:1;
+}
+
+/* Compact top decoration on phones: keep the full brand/avatar clear. */
+@media(max-width:700px){
+  header{
+    min-height:0;
+    padding:25px 5% 12px;
+    gap:10px;
+  }
+  header::before{
+    left:5%;
+    right:5%;
+    height:21px;
+    background:
+      radial-gradient(ellipse at 50% 0%, transparent 0 57%, #b18b54 59% 61%, transparent 63%) center top/100% 16px no-repeat,
+      radial-gradient(circle, #fff4d2 0 2.5px, #d9b36f 3px 4px, transparent 4.5px) 0 11px/12% 10px repeat-x;
+  }
+  header::after{
+    left:5%;
+    right:5%;
+    top:4px;
+    height:14px;
+    background:
+      radial-gradient(circle at 8% 50%, #fff8df 0 2px, #e6c27f 3px, transparent 5px),
+      radial-gradient(circle at 25% 50%, #f8e6bd 0 2px, #c99a59 3px, transparent 5px),
+      radial-gradient(circle at 42% 50%, #fff8df 0 2px, #e6c27f 3px, transparent 5px),
+      radial-gradient(circle at 59% 50%, #f8e6bd 0 2px, #c99a59 3px, transparent 5px),
+      radial-gradient(circle at 76% 50%, #fff8df 0 2px, #e6c27f 3px, transparent 5px),
+      radial-gradient(circle at 93% 50%, #f8e6bd 0 2px, #c99a59 3px, transparent 5px);
+  }
+  .brand,.brand-logo{z-index:2;position:relative}
+  #catalog::before{opacity:.18;background-size:145px 125px}
+}
+@media(prefers-reduced-motion:reduce){
+  header::after{animation:none}
+}
