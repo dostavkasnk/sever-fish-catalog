@@ -302,23 +302,26 @@ nav{color:#f3f4f2}nav a:hover{color:#d9b77f}
   #delivery .delivery-card{transition:none}
 }
 
-/* === Зимняя гирлянда: более выразительная, но аккуратная === */
+/* === Зимнее оформление: аккуратная гирлянда и видимые снежинки === */
 header{
   position:sticky;
+  top:0;
   isolation:isolate;
+  overflow:visible;
 }
 header::before{
   content:"";
   position:absolute;
   z-index:1;
+  pointer-events:none;
+  top:0;
   left:0;
   right:0;
-  top:0;
-  height:25px;
-  pointer-events:none;
+  height:17px;
+  opacity:.9;
   background:
-    radial-gradient(ellipse at 8% -18px, transparent 0 68%, rgba(166,127,75,.9) 69% 70%, transparent 71%) 0 0/190px 25px repeat-x,
-    radial-gradient(ellipse at 55% -17px, transparent 0 68%, rgba(166,127,75,.9) 69% 70%, transparent 71%) 95px 0/190px 25px repeat-x;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 22' preserveAspectRatio='none'%3E%3Cpath d='M0 1 Q75 20 150 7 T300 7 T450 7 T600 7 T750 7 T900 7 T1050 7 T1200 7' fill='none' stroke='%23b58a52' stroke-width='1.25'/%3E%3C/svg%3E")
+    center top / 100% 17px no-repeat;
 }
 header::after{
   content:"";
@@ -328,73 +331,33 @@ header::after{
   top:7px;
   left:0;
   right:0;
-  height:23px;
+  height:17px;
   background:
-    radial-gradient(ellipse at center, #fff4c9 0 12%, #f6d58a 22%, rgba(246,213,138,.25) 48%, transparent 70%) 4% 5px/34px 30px no-repeat,
-    radial-gradient(ellipse at center, #fff0bd 0 12%, #d7a45e 23%, rgba(215,164,94,.22) 50%, transparent 72%) 13% 8px/32px 28px no-repeat,
-    radial-gradient(ellipse at center, #fff4c9 0 12%, #f6d58a 22%, rgba(246,213,138,.25) 48%, transparent 70%) 23% 4px/34px 30px no-repeat,
-    radial-gradient(ellipse at center, #fff0bd 0 12%, #d7a45e 23%, rgba(215,164,94,.22) 50%, transparent 72%) 33% 8px/32px 28px no-repeat,
-    radial-gradient(ellipse at center, #fff4c9 0 12%, #f6d58a 22%, rgba(246,213,138,.25) 48%, transparent 70%) 43% 4px/34px 30px no-repeat,
-    radial-gradient(ellipse at center, #fff0bd 0 12%, #d7a45e 23%, rgba(215,164,94,.22) 50%, transparent 72%) 53% 8px/32px 28px no-repeat,
-    radial-gradient(ellipse at center, #fff4c9 0 12%, #f6d58a 22%, rgba(246,213,138,.25) 48%, transparent 70%) 63% 4px/34px 30px no-repeat,
-    radial-gradient(ellipse at center, #fff0bd 0 12%, #d7a45e 23%, rgba(215,164,94,.22) 50%, transparent 72%) 73% 8px/32px 28px no-repeat,
-    radial-gradient(ellipse at center, #fff4c9 0 12%, #f6d58a 22%, rgba(246,213,138,.25) 48%, transparent 70%) 83% 4px/34px 30px no-repeat,
-    radial-gradient(ellipse at center, #fff0bd 0 12%, #d7a45e 23%, rgba(215,164,94,.22) 50%, transparent 72%) 93% 8px/32px 28px no-repeat;
-  animation: garlandGlow 3.8s ease-in-out infinite alternate;
+    radial-gradient(circle, #fff4d2 0 2.2px, #d6ad70 2.5px, rgba(214,173,112,.18) 4px, transparent 5px) 5% 2px/12px 14px no-repeat,
+    radial-gradient(circle, #fff1c8 0 2.2px, #c99a5c 2.5px, rgba(201,154,92,.18) 4px, transparent 5px) 16% 7px/12px 14px no-repeat,
+    radial-gradient(circle, #fff4d2 0 2.2px, #d6ad70 2.5px, rgba(214,173,112,.18) 4px, transparent 5px) 27% 4px/12px 14px no-repeat,
+    radial-gradient(circle, #fff1c8 0 2.2px, #c99a5c 2.5px, rgba(201,154,92,.18) 4px, transparent 5px) 38% 7px/12px 14px no-repeat,
+    radial-gradient(circle, #fff4d2 0 2.2px, #d6ad70 2.5px, rgba(214,173,112,.18) 4px, transparent 5px) 49% 3px/12px 14px no-repeat,
+    radial-gradient(circle, #fff1c8 0 2.2px, #c99a5c 2.5px, rgba(201,154,92,.18) 4px, transparent 5px) 60% 7px/12px 14px no-repeat,
+    radial-gradient(circle, #fff4d2 0 2.2px, #d6ad70 2.5px, rgba(214,173,112,.18) 4px, transparent 5px) 71% 3px/12px 14px no-repeat,
+    radial-gradient(circle, #fff1c8 0 2.2px, #c99a5c 2.5px, rgba(201,154,92,.18) 4px, transparent 5px) 82% 7px/12px 14px no-repeat,
+    radial-gradient(circle, #fff4d2 0 2.2px, #d6ad70 2.5px, rgba(214,173,112,.18) 4px, transparent 5px) 94% 3px/12px 14px no-repeat;
+  filter:drop-shadow(0 0 2px rgba(245,214,155,.22));
 }
 header .brand,header nav{position:relative;z-index:2}
-@keyframes garlandGlow{
-  0%,100%{opacity:.82;filter:brightness(.96)}
-  50%{opacity:1;filter:brightness(1.18)}
-}
 
-/* === Более заметный снег в каталоге === */
-#catalog{position:relative;isolation:isolate;overflow:hidden}
-#catalog::before,
-#catalog::after{
-  content:"❄       ❅          ❆       ❄       ❅          ❆       ❄";
-  position:absolute;
-  left:-3%;
-  width:106%;
-  height:calc(100% + 150px);
-  top:-110px;
-  pointer-events:none;
-  white-space:normal;
-  overflow:hidden;
-  color:rgba(125,157,174,.48);
-  text-shadow:0 0 5px rgba(177,205,216,.45), 0 0 13px rgba(177,205,216,.25);
-  font-size:25px;
-  line-height:112px;
-  letter-spacing:clamp(15px,3.8vw,48px);
-  word-spacing:13px;
-  z-index:2;
-  animation:catalogSnowFall 15s linear infinite;
+/* Снежинки встроены в фон каталога: не перекрывают текст и фотографии */
+#catalog{
+  position:relative;
+  isolation:isolate;
+  background-color:#fbfaf7;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='150' viewBox='0 0 170 150'%3E%3Cg fill='none' stroke='%2399b5c3' stroke-opacity='.34' stroke-width='1.35' stroke-linecap='round'%3E%3Cpath d='M24 18v18m-8-9h16m-14-6 12 12m0-12L18 33M112 78v20m-9-10h18m-15-7 12 14m0-14-12 14M58 119v13m-6.5-6.5h13m-11-5 9 10m0-10-9 10'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='230' height='190' viewBox='0 0 230 190'%3E%3Cg fill='none' stroke='%23b4c8d0' stroke-opacity='.30' stroke-width='1.15' stroke-linecap='round'%3E%3Cpath d='M177 27v16m-7-8h14m-12-6 10 12m0-12-10 12M42 91v14m-6-7h12m-10-5 8 10m0-10-8 10M145 151v12m-5-6h10m-9-4 8 8m0-8-8 8'/%3E%3C/g%3E%3C/svg%3E");
+  background-position:12px 8px, 74px 42px;
+  background-repeat:repeat;
 }
-#catalog::after{
-  content:"✧       ❄       ❅          ❄       ✧       ❆";
-  top:-170px;
-  color:rgba(174,194,204,.35);
-  font-size:17px;
-  line-height:83px;
-  letter-spacing:clamp(24px,5vw,65px);
-  animation:catalogSnowFall 22s linear infinite;
-  animation-delay:-9s;
-}
-@keyframes catalogSnowFall{
-  from{transform:translate3d(0,-35px,0)}
-  to{transform:translate3d(16px,110px,0)}
-}
-#catalog>*{position:relative;z-index:1}
-@media(max-width:700px){
-  header::before{height:22px}
-  header::after{top:6px;height:20px}
-  #catalog::before{font-size:19px;line-height:105px;letter-spacing:16px;opacity:.78}
-  #catalog::after{font-size:14px;line-height:78px;letter-spacing:24px;opacity:.72}
-}
-@media(prefers-reduced-motion:reduce){
-  header::after,#catalog::before,#catalog::after{animation:none}
-}
-
+#catalog::before,#catalog::after{content:none !important}
 
 /* === FINAL MERGE: winter decorations + catalog images + compact avatar === */
 header .brand img.brand-logo{
@@ -424,13 +387,8 @@ header .brand img.brand-logo{
   object-fit:contain !important;
   object-position:center;
 }
-/* Снег — статичный декоративный фон под карточками */
-#catalog::before,
-#catalog::after{
-  animation:none !important;
-  z-index:0 !important;
-  pointer-events:none !important;
-}
+/* Снежинки находятся в фоне каталога и не перекрывают контент */
+#catalog::before,#catalog::after{content:none !important}
 #catalog>*{position:relative;z-index:1}
 @media(max-width:700px){
   header .brand img.brand-logo{
