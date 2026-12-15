@@ -149,3 +149,97 @@ header .brand,header nav{position:relative;z-index:2}
   .delivery-card:not(.delivery-card-wide) .delivery-icon,.delivery-card-wide .delivery-icon{margin-bottom:13px}
   #catalog::after{font-size:13px;line-height:100px;letter-spacing:18px;opacity:.7}
 }
+
+
+/* === Зимняя гирлянда: более выразительная, но аккуратная === */
+header{
+  position:sticky;
+  isolation:isolate;
+}
+header::before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  left:0;
+  right:0;
+  top:0;
+  height:25px;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 8% -18px, transparent 0 68%, rgba(166,127,75,.9) 69% 70%, transparent 71%) 0 0/190px 25px repeat-x,
+    radial-gradient(ellipse at 55% -17px, transparent 0 68%, rgba(166,127,75,.9) 69% 70%, transparent 71%) 95px 0/190px 25px repeat-x;
+}
+header::after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  pointer-events:none;
+  top:7px;
+  left:0;
+  right:0;
+  height:23px;
+  background:
+    radial-gradient(ellipse at center, #fff4c9 0 12%, #f6d58a 22%, rgba(246,213,138,.25) 48%, transparent 70%) 4% 5px/34px 30px no-repeat,
+    radial-gradient(ellipse at center, #fff0bd 0 12%, #d7a45e 23%, rgba(215,164,94,.22) 50%, transparent 72%) 13% 8px/32px 28px no-repeat,
+    radial-gradient(ellipse at center, #fff4c9 0 12%, #f6d58a 22%, rgba(246,213,138,.25) 48%, transparent 70%) 23% 4px/34px 30px no-repeat,
+    radial-gradient(ellipse at center, #fff0bd 0 12%, #d7a45e 23%, rgba(215,164,94,.22) 50%, transparent 72%) 33% 8px/32px 28px no-repeat,
+    radial-gradient(ellipse at center, #fff4c9 0 12%, #f6d58a 22%, rgba(246,213,138,.25) 48%, transparent 70%) 43% 4px/34px 30px no-repeat,
+    radial-gradient(ellipse at center, #fff0bd 0 12%, #d7a45e 23%, rgba(215,164,94,.22) 50%, transparent 72%) 53% 8px/32px 28px no-repeat,
+    radial-gradient(ellipse at center, #fff4c9 0 12%, #f6d58a 22%, rgba(246,213,138,.25) 48%, transparent 70%) 63% 4px/34px 30px no-repeat,
+    radial-gradient(ellipse at center, #fff0bd 0 12%, #d7a45e 23%, rgba(215,164,94,.22) 50%, transparent 72%) 73% 8px/32px 28px no-repeat,
+    radial-gradient(ellipse at center, #fff4c9 0 12%, #f6d58a 22%, rgba(246,213,138,.25) 48%, transparent 70%) 83% 4px/34px 30px no-repeat,
+    radial-gradient(ellipse at center, #fff0bd 0 12%, #d7a45e 23%, rgba(215,164,94,.22) 50%, transparent 72%) 93% 8px/32px 28px no-repeat;
+  animation: garlandGlow 3.8s ease-in-out infinite alternate;
+}
+header .brand,header nav{position:relative;z-index:2}
+@keyframes garlandGlow{
+  0%,100%{opacity:.82;filter:brightness(.96)}
+  50%{opacity:1;filter:brightness(1.18)}
+}
+
+/* === Более заметный снег в каталоге === */
+#catalog{position:relative;isolation:isolate;overflow:hidden}
+#catalog::before,
+#catalog::after{
+  content:"❄       ❅          ❆       ❄       ❅          ❆       ❄";
+  position:absolute;
+  left:-3%;
+  width:106%;
+  height:calc(100% + 150px);
+  top:-110px;
+  pointer-events:none;
+  white-space:normal;
+  overflow:hidden;
+  color:rgba(125,157,174,.48);
+  text-shadow:0 0 5px rgba(177,205,216,.45), 0 0 13px rgba(177,205,216,.25);
+  font-size:25px;
+  line-height:112px;
+  letter-spacing:clamp(15px,3.8vw,48px);
+  word-spacing:13px;
+  z-index:2;
+  animation:catalogSnowFall 15s linear infinite;
+}
+#catalog::after{
+  content:"✧       ❄       ❅          ❄       ✧       ❆";
+  top:-170px;
+  color:rgba(174,194,204,.35);
+  font-size:17px;
+  line-height:83px;
+  letter-spacing:clamp(24px,5vw,65px);
+  animation:catalogSnowFall 22s linear infinite;
+  animation-delay:-9s;
+}
+@keyframes catalogSnowFall{
+  from{transform:translate3d(0,-35px,0)}
+  to{transform:translate3d(16px,110px,0)}
+}
+#catalog>*{position:relative;z-index:1}
+@media(max-width:700px){
+  header::before{height:22px}
+  header::after{top:6px;height:20px}
+  #catalog::before{font-size:19px;line-height:105px;letter-spacing:16px;opacity:.78}
+  #catalog::after{font-size:14px;line-height:78px;letter-spacing:24px;opacity:.72}
+}
+@media(prefers-reduced-motion:reduce){
+  header::after,#catalog::before,#catalog::after{animation:none}
+}
