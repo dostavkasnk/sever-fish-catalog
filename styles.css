@@ -304,30 +304,27 @@ nav{color:#f3f4f2}nav a:hover{color:#d9b77f}
 
 
 /* === FIX: компактный логотип в шапке === */
-header .brand-logo{
-  display:block;
-  width:54px;
-  height:54px;
-  min-width:54px;
-  max-width:54px;
-  min-height:54px;
-  max-height:54px;
-  flex:0 0 54px;
-  object-fit:contain;
-  object-position:center;
-  border-radius:50%;
-  overflow:hidden;
+header a.brand img.brand-logo{
+  display:block !important;
+  width:54px !important;
+  height:54px !important;
+  min-width:54px !important;
+  max-width:54px !important;
+  min-height:54px !important;
+  max-height:54px !important;
+  flex:0 0 54px !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  border-radius:50% !important;
 }
-
-/* На узких экранах сохраняем пропорции шапки и логотипа */
 @media(max-width:700px){
-  header .brand-logo{
-    width:48px;
-    height:48px;
-    min-width:48px;
-    max-width:48px;
-    min-height:48px;
-    max-height:48px;
-    flex-basis:48px;
+  header a.brand img.brand-logo{
+    width:48px !important;
+    height:48px !important;
+    min-width:48px !important;
+    max-width:48px !important;
+    min-height:48px !important;
+    max-height:48px !important;
+    flex-basis:48px !important;
   }
 }
