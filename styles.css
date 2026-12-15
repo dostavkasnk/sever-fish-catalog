@@ -91,269 +91,213 @@ nav{color:#f3f4f2}nav a:hover{color:#d9b77f}
 }
 
 
-/* === Зимнее оформление и финальная полировка каталога === */
-header{position:sticky;isolation:isolate;overflow:visible}
-header::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:15px;pointer-events:none;background:
-  radial-gradient(circle at 5% 10px,#f6d995 0 3px,transparent 4px),
-  radial-gradient(circle at 15% 11px,#f3eee0 0 2.5px,transparent 3.5px),
-  radial-gradient(circle at 25% 10px,#d8a85f 0 3px,transparent 4px),
-  radial-gradient(circle at 35% 11px,#f3eee0 0 2.5px,transparent 3.5px),
-  radial-gradient(circle at 45% 10px,#f6d995 0 3px,transparent 4px),
-  radial-gradient(circle at 55% 11px,#f3eee0 0 2.5px,transparent 3.5px),
-  radial-gradient(circle at 65% 10px,#d8a85f 0 3px,transparent 4px),
-  radial-gradient(circle at 75% 11px,#f3eee0 0 2.5px,transparent 3.5px),
-  radial-gradient(circle at 85% 10px,#f6d995 0 3px,transparent 4px),
-  radial-gradient(circle at 95% 11px,#f3eee0 0 2.5px,transparent 3.5px),
-  linear-gradient( to bottom, transparent 0 5px, rgba(216,183,127,.72) 5px 6px, transparent 7px);}
-header .brand,header nav{position:relative;z-index:2}
-.brand-logo{width:48px;height:48px;display:block;flex:0 0 48px;object-fit:cover;object-position:center;border-radius:50%;border:2px solid #d8b77f;box-shadow:0 2px 10px rgba(0,0,0,.2)}
-
-/* Квадратная область для фото: весь товар виден, ничего не обрезается */
-.photo{height:auto;aspect-ratio:1/1;min-height:0;background:#f2eee6;padding:8px}
-.photo img{width:100%;height:100%;aspect-ratio:1/1;object-fit:contain;object-position:center;display:block}
-
-/* Более собранные карточки условий доставки на широком экране */
-@media(min-width:701px){
-  .delivery-premium{padding-top:82px;padding-bottom:84px}
-  .delivery-heading{margin-bottom:38px}
-  .delivery-cards{gap:20px;align-items:stretch}
-  .delivery-card:not(.delivery-card-wide){display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:17px;align-content:center;min-height:205px;padding:27px 30px;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.16);transition:transform .22s ease,box-shadow .22s ease}
-  .delivery-card:not(.delivery-card-wide):hover{transform:translateY(-3px);box-shadow:0 17px 36px rgba(0,0,0,.2)}
-  .delivery-card:not(.delivery-card-wide) .delivery-icon{grid-column:1;grid-row:1/5;width:50px;height:50px;margin:0;align-self:start}
-  .delivery-card:not(.delivery-card-wide) h3,.delivery-card:not(.delivery-card-wide)>p,.delivery-card:not(.delivery-card-wide)>.delivery-price{grid-column:2}
-  .delivery-card:not(.delivery-card-wide) h3{font-size:19px;margin:1px 0 9px}
-  .delivery-card:not(.delivery-card-wide)>p{font-size:15px;line-height:1.6;margin:5px 0}
-  .delivery-card:not(.delivery-card-wide)>.delivery-price{justify-self:start;font-size:18px;padding:10px 18px;margin:4px 0}
-  .delivery-card-wide{display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:17px;align-items:center;padding:27px 30px;border-radius:18px;min-height:0}
-  .delivery-card-wide .delivery-icon{grid-column:1;grid-row:1;width:50px;height:50px;margin:0}
-  .delivery-card-wide h3{grid-column:2;font-size:20px;margin:0}
-  .delivery-schedule{grid-column:1/-1;gap:28px;margin-top:22px;padding-top:20px}
-  .delivery-schedule p{font-size:15px;line-height:1.75;margin:0}
-  .delivery-schedule p+p{padding-left:28px}
-  .delivery-schedule p b{display:inline-block;margin-bottom:5px;font-size:15px}
-  .delivery-schedule small{font-size:12px;letter-spacing:.5px}
-}
-
-/* Ненавязчивый снег только в области каталога */
-#catalog{position:relative;isolation:isolate;overflow:hidden}
-#catalog::after{content:"❄       ❅             ❄       ❆          ❅       ❄";position:absolute;z-index:0;top:-35px;left:0;width:100%;height:calc(100% + 50px);overflow:hidden;pointer-events:none;color:rgba(180,198,205,.36);font-size:17px;letter-spacing:clamp(18px,4vw,58px);line-height:115px;white-space:normal;word-spacing:12px;animation:catalogSnow 19s linear infinite}
-#catalog>*{position:relative;z-index:1}
-@keyframes catalogSnow{0%{transform:translateY(-35px)}100%{transform:translateY(45px)}}
-@media(prefers-reduced-motion:reduce){#catalog::after{animation:none} .delivery-card:not(.delivery-card-wide){transition:none}}
-@media(max-width:700px){
-  header::before{height:13px;background-size:auto}
-  .brand-logo{width:42px;height:42px;flex-basis:42px}
-  .photo{height:auto;aspect-ratio:1/1;padding:5px}
-  .photo img{object-fit:contain}
-  .delivery-card:not(.delivery-card-wide),.delivery-card-wide{display:block}
-  .delivery-card:not(.delivery-card-wide) .delivery-icon,.delivery-card-wide .delivery-icon{margin-bottom:13px}
-  #catalog::after{font-size:13px;line-height:100px;letter-spacing:18px;opacity:.7}
-}
-
-
-/* === Зимняя гирлянда: более выразительная, но аккуратная === */
-header{
-  position:sticky;
-  isolation:isolate;
-}
-header::before{
-  content:"";
-  position:absolute;
-  z-index:1;
-  left:0;
-  right:0;
-  top:0;
-  height:25px;
-  pointer-events:none;
-  background:
-    radial-gradient(ellipse at 8% -18px, transparent 0 68%, rgba(166,127,75,.9) 69% 70%, transparent 71%) 0 0/190px 25px repeat-x,
-    radial-gradient(ellipse at 55% -17px, transparent 0 68%, rgba(166,127,75,.9) 69% 70%, transparent 71%) 95px 0/190px 25px repeat-x;
-}
-header::after{
-  content:"";
-  position:absolute;
-  z-index:1;
-  pointer-events:none;
-  top:7px;
-  left:0;
-  right:0;
-  height:23px;
-  background:
-    radial-gradient(ellipse at center, #fff4c9 0 12%, #f6d58a 22%, rgba(246,213,138,.25) 48%, transparent 70%) 4% 5px/34px 30px no-repeat,
-    radial-gradient(ellipse at center, #fff0bd 0 12%, #d7a45e 23%, rgba(215,164,94,.22) 50%, transparent 72%) 13% 8px/32px 28px no-repeat,
-    radial-gradient(ellipse at center, #fff4c9 0 12%, #f6d58a 22%, rgba(246,213,138,.25) 48%, transparent 70%) 23% 4px/34px 30px no-repeat,
-    radial-gradient(ellipse at center, #fff0bd 0 12%, #d7a45e 23%, rgba(215,164,94,.22) 50%, transparent 72%) 33% 8px/32px 28px no-repeat,
-    radial-gradient(ellipse at center, #fff4c9 0 12%, #f6d58a 22%, rgba(246,213,138,.25) 48%, transparent 70%) 43% 4px/34px 30px no-repeat,
-    radial-gradient(ellipse at center, #fff0bd 0 12%, #d7a45e 23%, rgba(215,164,94,.22) 50%, transparent 72%) 53% 8px/32px 28px no-repeat,
-    radial-gradient(ellipse at center, #fff4c9 0 12%, #f6d58a 22%, rgba(246,213,138,.25) 48%, transparent 70%) 63% 4px/34px 30px no-repeat,
-    radial-gradient(ellipse at center, #fff0bd 0 12%, #d7a45e 23%, rgba(215,164,94,.22) 50%, transparent 72%) 73% 8px/32px 28px no-repeat,
-    radial-gradient(ellipse at center, #fff4c9 0 12%, #f6d58a 22%, rgba(246,213,138,.25) 48%, transparent 70%) 83% 4px/34px 30px no-repeat,
-    radial-gradient(ellipse at center, #fff0bd 0 12%, #d7a45e 23%, rgba(215,164,94,.22) 50%, transparent 72%) 93% 8px/32px 28px no-repeat;
-  animation: garlandGlow 3.8s ease-in-out infinite alternate;
-}
-header .brand,header nav{position:relative;z-index:2}
-@keyframes garlandGlow{
-  0%,100%{opacity:.82;filter:brightness(.96)}
-  50%{opacity:1;filter:brightness(1.18)}
-}
-
-/* === Более заметный снег в каталоге === */
-#catalog{position:relative;isolation:isolate;overflow:hidden}
-#catalog::before,
-#catalog::after{
-  content:"❄       ❅          ❆       ❄       ❅          ❆       ❄";
-  position:absolute;
-  left:-3%;
-  width:106%;
-  height:calc(100% + 150px);
-  top:-110px;
-  pointer-events:none;
-  white-space:normal;
+/* === DELIVERY SECTION REDESIGN: desktop and tablet === */
+#delivery.delivery-premium{
+  display:block !important;
+  width:100%;
+  padding:clamp(54px,6vw,82px) clamp(24px,7vw,104px) !important;
   overflow:hidden;
-  color:rgba(125,157,174,.48);
-  text-shadow:0 0 5px rgba(177,205,216,.45), 0 0 13px rgba(177,205,216,.25);
-  font-size:25px;
-  line-height:112px;
-  letter-spacing:clamp(15px,3.8vw,48px);
-  word-spacing:13px;
-  z-index:2;
-  animation:catalogSnowFall 15s linear infinite;
 }
-#catalog::after{
-  content:"✧       ❄       ❅          ❄       ✧       ❆";
-  top:-170px;
-  color:rgba(174,194,204,.35);
+#delivery .delivery-heading{
+  max-width:760px;
+  margin:0 auto 34px 0;
+}
+#delivery .delivery-heading small{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:10px;
+  letter-spacing:2.4px;
+}
+#delivery .delivery-heading small::before{
+  content:"";
+  display:inline-block;
+  width:26px;
+  height:1px;
+  background:#d8b77f;
+}
+#delivery .delivery-heading h2{
+  margin:10px 0 9px;
+  font-size:clamp(36px,4.2vw,52px);
+  line-height:1.08;
+}
+#delivery .delivery-heading>p{
+  max-width:480px;
+  margin:0;
+  font-size:14px;
+  line-height:1.7;
+  color:#c8d1d4;
+}
+#delivery .delivery-cards{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  width:100%;
+  align-items:stretch;
+}
+#delivery .delivery-card{
+  min-width:0;
+  min-height:0;
+  padding:27px 30px;
+  border:1px solid rgba(216,183,127,.72);
+  border-radius:20px;
+  background:linear-gradient(145deg,#fbf5eb 0%,#f0e5d4 100%);
+  box-shadow:0 12px 30px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.8);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+#delivery .delivery-card:not(.delivery-card-wide):hover{
+  transform:translateY(-3px);
+  box-shadow:0 17px 36px rgba(0,0,0,.19),inset 0 1px 0 rgba(255,255,255,.85);
+}
+#delivery .delivery-card:not(.delivery-card-wide){
+  display:grid;
+  grid-template-columns:54px minmax(0,1fr);
+  column-gap:18px;
+  align-content:center;
+}
+#delivery .delivery-card:not(.delivery-card-wide) .delivery-icon{
+  grid-column:1;
+  grid-row:1 / span 5;
+  width:52px;
+  height:52px;
+  margin:0;
+  background:#ead7b6;
+  color:#8d672f;
+  box-shadow:inset 0 0 0 1px rgba(174,132,69,.13);
+}
+#delivery .delivery-card:not(.delivery-card-wide) h3,
+#delivery .delivery-card:not(.delivery-card-wide)>p,
+#delivery .delivery-card:not(.delivery-card-wide)>.delivery-price{
+  grid-column:2;
+}
+#delivery .delivery-card h3{
+  margin:1px 0 9px;
+  font-size:clamp(17px,1.35vw,20px);
+  line-height:1.3;
+  letter-spacing:-.25px;
+}
+#delivery .delivery-card p{
+  margin:5px 0;
+  font-size:14px;
+  line-height:1.6;
+  color:#62615d;
+}
+#delivery .delivery-card p b{color:#172b35}
+#delivery .delivery-price{
+  justify-self:start;
+  margin:5px 0 7px;
+  padding:10px 19px;
+  border:1px solid rgba(149,105,43,.16);
+  border-radius:999px;
+  background:linear-gradient(110deg,#e8c889,#d5aa62);
+  color:#172b35;
   font-size:17px;
-  line-height:83px;
-  letter-spacing:clamp(24px,5vw,65px);
-  animation:catalogSnowFall 22s linear infinite;
-  animation-delay:-9s;
+  line-height:1.2;
+  box-shadow:0 3px 8px rgba(141,103,47,.12);
 }
-@keyframes catalogSnowFall{
-  from{transform:translate3d(0,-35px,0)}
-  to{transform:translate3d(16px,110px,0)}
+#delivery .delivery-card-wide{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:54px minmax(170px,220px) minmax(0,1fr);
+  align-items:center;
+  column-gap:18px;
+  padding:24px 30px;
 }
-#catalog>*{position:relative;z-index:1}
+#delivery .delivery-card-wide .delivery-icon{
+  grid-column:1;
+  grid-row:1;
+  width:52px;
+  height:52px;
+  margin:0;
+}
+#delivery .delivery-card-wide h3{
+  grid-column:2;
+  margin:0;
+  font-size:20px;
+}
+#delivery .delivery-schedule{
+  grid-column:3;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0;
+  margin:0;
+  padding:0;
+  border:0;
+}
+#delivery .delivery-schedule p{
+  margin:0;
+  padding:3px 22px;
+  font-size:14px;
+  line-height:1.65;
+}
+#delivery .delivery-schedule p+p{
+  border-left:1px solid #d8c7ad;
+  padding-left:25px;
+}
+#delivery .delivery-schedule p b{
+  display:block;
+  margin-bottom:5px;
+  color:#172b35;
+  font-size:14px;
+}
+#delivery .delivery-schedule small{
+  display:inline-block;
+  margin-top:4px;
+  color:#8a7658;
+  font-size:11px;
+  letter-spacing:.25px;
+}
+#delivery .delivery-card:not(.delivery-card-wide):nth-last-child(2),
+#delivery .delivery-card:not(.delivery-card-wide):last-child{
+  min-height:158px;
+}
+@media(max-width:980px) and (min-width:701px){
+  #delivery.delivery-premium{padding-inline:32px !important}
+  #delivery .delivery-card{padding:23px}
+  #delivery .delivery-card-wide{
+    grid-template-columns:48px minmax(140px,170px) minmax(0,1fr);
+    column-gap:13px;
+  }
+  #delivery .delivery-schedule p{padding-inline:14px;font-size:13px}
+}
 @media(max-width:700px){
-  header::before{height:22px}
-  header::after{top:6px;height:20px}
-  #catalog::before{font-size:19px;line-height:105px;letter-spacing:16px;opacity:.78}
-  #catalog::after{font-size:14px;line-height:78px;letter-spacing:24px;opacity:.72}
-}
-@media(prefers-reduced-motion:reduce){
-  header::after,#catalog::before,#catalog::after{animation:none}
-}
-
-
-/* === WINTER REFRESH V3: static snow + garland kept clear of the logo === */
-
-/* Reserve a dedicated strip above the header content for the garland.
-   The brand/avatar and navigation sit below it and are never covered. */
-header{
-  position:sticky;
-  top:0;
-  height:auto;
-  min-height:98px;
-  padding:25px 5% 12px;
-  overflow:visible;
-  isolation:isolate;
-}
-header::before{
-  content:"";
-  position:absolute;
-  z-index:0;
-  top:0;
-  left:clamp(150px, 19vw, 290px);
-  right:5%;
-  height:25px;
-  pointer-events:none;
-  background:
-    radial-gradient(ellipse at 50% 0%, transparent 0 57%, #b18b54 59% 61%, transparent 63%) center top/100% 18px no-repeat,
-    radial-gradient(circle, #fff4d2 0 3px, #d9b36f 3.5px 4.5px, transparent 5px) 4% 12px/9% 12px repeat-x,
-    radial-gradient(circle, #f8e5b4 0 3px, #bd8d4e 3.5px 4.5px, transparent 5px) 9% 15px/13% 12px repeat-x;
-  filter:drop-shadow(0 1px 3px rgba(238,197,122,.35));
-}
-header::after{
-  content:"";
-  position:absolute;
-  z-index:0;
-  top:5px;
-  left:clamp(150px, 19vw, 290px);
-  right:5%;
-  height:16px;
-  pointer-events:none;
-  background:
-    radial-gradient(circle at 8% 50%, #fff8df 0 2px, #e6c27f 3px, transparent 6px),
-    radial-gradient(circle at 24% 50%, #f8e6bd 0 2px, #c99a59 3px, transparent 6px),
-    radial-gradient(circle at 40% 50%, #fff8df 0 2px, #e6c27f 3px, transparent 6px),
-    radial-gradient(circle at 56% 50%, #f8e6bd 0 2px, #c99a59 3px, transparent 6px),
-    radial-gradient(circle at 72% 50%, #fff8df 0 2px, #e6c27f 3px, transparent 6px),
-    radial-gradient(circle at 88% 50%, #f8e6bd 0 2px, #c99a59 3px, transparent 6px);
-  animation:garlandTwinkle 4.5s ease-in-out infinite alternate;
-}
-header .brand, header nav{
-  position:relative;
-  z-index:2;
-}
-@keyframes garlandTwinkle{
-  from{opacity:.78;filter:brightness(.92)}
-  to{opacity:1;filter:brightness(1.2)}
-}
-
-/* Static, low-contrast snowflake pattern behind all catalog content.
-   No movement, no pointer interception, and it covers the complete catalog section. */
-#catalog{
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-}
-#catalog::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  opacity:.22;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='150' viewBox='0 0 180 150'%3E%3Cg fill='none' stroke='%23b9cbd0' stroke-width='1.8' stroke-linecap='round' opacity='.9'%3E%3Cpath d='M28 18v28M16 25l24 14M16 39l24-14M24 22l4 4 4-4M24 42l4-4 4 4M16 25l5 1-2-5M40 39l-5-1 2 5M16 39l5-1-2 5M40 25l-5 1 2-5'/%3E%3Cpath d='M130 72v34m-15-26 30 18m-30 0 30-18m-22-9 7 7 7-7m-14 32 7-7 7 7'/%3E%3Cpath d='M67 119v18m-8-14 16 10m-16 0 16-10m-12-5 4 4 4-4m-8 22 4-4 4 4'/%3E%3C/g%3E%3C/svg%3E");
-  background-repeat:repeat;
-  background-size:180px 150px;
-}
-#catalog>*{
-  position:relative;
-  z-index:1;
-}
-
-/* Compact top decoration on phones: keep the full brand/avatar clear. */
-@media(max-width:700px){
-  header{
+  #delivery.delivery-premium{padding:54px 7% !important}
+  #delivery .delivery-heading{margin-bottom:25px}
+  #delivery .delivery-heading h2{font-size:clamp(32px,8vw,40px)}
+  #delivery .delivery-heading>p{font-size:13px}
+  #delivery .delivery-cards{grid-template-columns:1fr;gap:12px}
+  #delivery .delivery-card,
+  #delivery .delivery-card:not(.delivery-card-wide){
+    display:block;
     min-height:0;
-    padding:25px 5% 12px;
-    gap:10px;
+    padding:21px;
+    border-radius:17px;
   }
-  header::before{
-    left:5%;
-    right:5%;
-    height:21px;
-    background:
-      radial-gradient(ellipse at 50% 0%, transparent 0 57%, #b18b54 59% 61%, transparent 63%) center top/100% 16px no-repeat,
-      radial-gradient(circle, #fff4d2 0 2.5px, #d9b36f 3px 4px, transparent 4.5px) 0 11px/12% 10px repeat-x;
+  #delivery .delivery-card .delivery-icon{
+    display:grid;
+    width:44px;
+    height:44px;
+    margin:0 0 13px;
   }
-  header::after{
-    left:5%;
-    right:5%;
-    top:4px;
-    height:14px;
-    background:
-      radial-gradient(circle at 8% 50%, #fff8df 0 2px, #e6c27f 3px, transparent 5px),
-      radial-gradient(circle at 25% 50%, #f8e6bd 0 2px, #c99a59 3px, transparent 5px),
-      radial-gradient(circle at 42% 50%, #fff8df 0 2px, #e6c27f 3px, transparent 5px),
-      radial-gradient(circle at 59% 50%, #f8e6bd 0 2px, #c99a59 3px, transparent 5px),
-      radial-gradient(circle at 76% 50%, #fff8df 0 2px, #e6c27f 3px, transparent 5px),
-      radial-gradient(circle at 93% 50%, #f8e6bd 0 2px, #c99a59 3px, transparent 5px);
+  #delivery .delivery-card h3{font-size:17px;margin:0 0 10px}
+  #delivery .delivery-card p{font-size:13px}
+  #delivery .delivery-card .delivery-price{margin:4px 0 7px}
+  #delivery .delivery-card-wide{grid-column:auto}
+  #delivery .delivery-schedule{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:8px;
+    margin-top:12px;
+    padding-top:12px;
+    border-top:1px solid #dfd1bb;
   }
-  .brand,.brand-logo{z-index:2;position:relative}
-  #catalog::before{opacity:.18;background-size:145px 125px}
+  #delivery .delivery-schedule p{padding:7px 0;font-size:13px}
+  #delivery .delivery-schedule p+p{
+    border-left:0;
+    border-top:1px solid #dfd1bb;
+    padding:13px 0 5px;
+  }
 }
 @media(prefers-reduced-motion:reduce){
-  header::after{animation:none}
+  #delivery .delivery-card{transition:none}
 }
